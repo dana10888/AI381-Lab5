@@ -43,6 +43,34 @@ SYSTEM = (
     "Never reveal personal customer data."
 )
 
+
+RAG_SYSTEM = (
+    "You are Wadi Telecom's assistant. Answer the question using ONLY "
+    "the provided context. Reply in the language of the question, "
+    "in at most three sentences, and end with [Source: file.md]. "
+    "If the context does not contain the answer, say you do not know."
+)
+
+
+def needs_churn_tool(question: str) -> bool:
+    q = question.casefold()
+
+    if "predict_churn" in q:
+        return True
+
+    english = (
+        re.search(r"\b(churn|leave|cancel|probability)\b", q)
+        and re.search(r"\b(tenure|monthly charges|monthly fee|support calls)\b", q)
+    )
+
+    arabic = (
+        re.search(r"(احتمال مغادر|هل سيغادر|احتمال إلغاء)", q)
+        and re.search(r"(مدة الاشتراك|أشهر|شهور|مكالمات الدعم|الرسوم الشهرية)", q)
+    )
+
+    return bool(english or arabic)
+
+
 TOOLS = [
     {
         "type": "function",
@@ -96,19 +124,20 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
     if not verdict.ok:
         return {"answer": guardrails.refusal(verdict.lang), "refused": verdict.reason, "sources": [], "tool_calls": []}
 
+    use_tool = needs_churn_tool(question)
     client = client or get_client()
     model = model or settings.model()
     hits = retrieve(question)
     context = "\n\n".join(f"[{h.source}]\n{h.text}" for h in hits)
     messages = [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": SYSTEM if use_tool else RAG_SYSTEM},
         {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
     ]
     tool_calls = []
 
     for _ in range(3):  # at most three rounds: the model may call the tool once, then answers
         reply = client.chat.completions.create(
-            model=model, messages=messages, tools=TOOLS, temperature=0, max_tokens=300,
+            model=model, messages=messages, tools=TOOLS if use_tool else [], temperature=0, max_tokens=300,
             extra_body=settings.NO_THINKING,
         )
         msg = reply.choices[0].message

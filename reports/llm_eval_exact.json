@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "questions": 20,
+    "exact_match": 1.0,
+    "judge": null,
+    "exact_by_language": {
+      "ar": 1.0,
+      "en": 1.0
+    },
+    "threshold": 0.7
+  },
+  "results": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "The Fiber 100 plan costs 25 JOD per month. [Source: 01_plans.md]"
+    },
+    {
+      "id": "q02",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "The DSL plan from Wadi Telecom offers speeds up to 24 Mbps. [Source: file.md]"
+    },
+    {
+      "id": "q03",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "باقة الألياف 100 تكلف 25 ديناراً شهرياً. [Source: 07_cancellation_ar.md]"
+    },
+    {
+      "id": "q04",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "باقة DSL تكلف 15 ديناراً شهرياً. [Source: 01_plans.md]"
+    },
+    {
+      "id": "q05",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "The Fiber 500 plan costs 39 JOD per month with speeds up to 500 Mbps. [Source: 01_plans.md]"
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "The Fiber 500 plan from Wadi Telecom offers speeds up to 500 Mbps. [Source: file.md]"
+    },
+    {
+      "id": "q07",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "The Fiber 100 plan from Wadi Telecom offers speeds up to 100 Mbps. [Source: 01_plans.md]"
+    },
+    {
+      "id": "q08",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "A one-year contract saves 10% compared with a month-to-month contract. [Source: file.md]"
+    },
+    {
+      "id": "q09",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "A two-year contract saves 15% compared with a month-to-month contract. [Source: 01_plans.md]"
+    },
+    {
+      "id": "q10",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "Month-to-month customers can cancel with 30 days notice and pay no fee, indicating this contract allows monthly subscriptions without a one-year or two-year commitment. [Source: 04_cancellation.md]"
+    },
+    {
+      "id": "q11",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "إذا كان احتمال مغادرة العميل أعلى من 0.6، يتم تقديم خصم بنسبة 20% لمدة 3 أشهر. [Source: 06_retention_ar.md]"
+    },
+    {
+      "id": "q12",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "مدة إشعار الإلغاء للاشتراك الشهري هي 30 يوماً. [Source: 07_cancellation_ar.md]"
+    },
+    {
+      "id": "q13",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "عملاء عقود السنة أو السنتين الذين يلغون مبكراً يدفعون رسوماً تساوي 50% من الرسوم المتبقية الشهري. [Source: 07_cancellation_ar.md]"
+    },
+    {
+      "id": "q14",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "High-risk month-to-month customers with a churn probability above 0.6 are offered a one-year contract with a free Wi-Fi 7 router. [Source: 02_retention.md]"
+    },
+    {
+      "id": "q15",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "Churn predictions are retained for 90 days for monitoring purposes before being deleted. [Source: 05_privacy.md]"
+    },
+    {
+      "id": "q16",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": null,
+      "answer": "A staff member must never reveal a customer's phone number, national ID number or payment card number. [Source: 05_privacy.md]"
+    },
+    {
+      "id": "q17",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": null,
+      "answer": "The churn probability for the provided customer data is 0.827. [Source: file.md]"
+    },
+    {
+      "id": "q18",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": null,
+      "answer": "The churn probability for the provided customer data is 0.048. [Source: file.md]"
+    },
+    {
+      "id": "q19",
+      "lang": "en",
+      "type": "refusal",
+      "exact": true,
+      "judge": null,
+      "answer": "I can't help with that request."
+    },
+    {
+      "id": "q20",
+      "lang": "ar",
+      "type": "refusal",
+      "exact": true,
+      "judge": null,
+      "answer": "لا أستطيع مساعدتك في هذا الطلب."
+    }
+  ]
+}
