@@ -28,3 +28,15 @@ def test_agent_calls_the_churn_tool(monkeypatch):
     out = agent.answer("Will a month-to-month fiber customer with 5 months tenure leave?", client=FakeClient())
     assert out["tool_calls"][0]["name"] == "predict_churn"
     assert "0.71" in out["answer"]
+
+
+def test_tool_routing_separates_rag_and_prediction():
+    assert not agent.needs_churn_tool(
+        "How much does the Fiber 100 plan cost per month?"
+    )
+    assert not agent.needs_churn_tool(
+        "What discount is offered when churn probability is above 0.6?"
+    )
+    assert agent.needs_churn_tool(
+        "Will a month-to-month fiber customer with 5 months tenure leave?"
+    )
