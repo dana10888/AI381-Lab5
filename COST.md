@@ -1,43 +1,82 @@
-# Lab 6 — LLM Benchmark and Cost
+# Lab 5 — Azure Kubernetes Service (AKS) Cost Estimate
 
-## Configuration
+## 1. Deployment assumptions
 
-- Model: qwen2.5:3b
-- Hardware: CPU-only laptop, no NVIDIA GPU
-- Deployment: Option B — local cloud-size simulation
-- Cloud-size limits: 2 vCPU, 4 GiB RAM
-- Reference compute price: $0.216 per hour (Azure Container Apps, as provided in the assignment)
-- Image: ghcr.io/dana10888/ai381-lab5-llm:0d8bd92
-- GitHub Actions image build: successful in 4m 48s
+This estimate models the Lab 5 Churn API deployment on Azure Kubernetes Service.
 
-## Benchmark results
+| Component | Assumption |
+|---|---|
+| Cloud provider | Microsoft Azure |
+| Kubernetes service | AKS |
+| Region | East US (reference pricing region) |
+| AKS management tier | Free |
+| Worker nodes | 2 |
+| VM size | Standard_D2s_v5 |
+| vCPU per node | 2 |
+| RAM per node | 8 GiB |
+| Monthly runtime | 730 hours |
+| Currency | USD |
 
-| Environment | Concurrency | Median TTFT (s) | Worst TTFT (s) | Tokens/s | USD per 1M tokens |
-|---|---:|---:|---:|---:|---:|
-| Local laptop | 1 | 0.10 | 0.16 | 10.4 | N/A |
-| Local laptop | 4 | 17.46 | 18.04 | 11.5 | N/A |
-| Cloud-size container | 1 | 0.17 | 0.21 | 6.6 | 9.05 |
-| Cloud-size container | 4 | 24.55 | 24.95 | 8.1 | 7.37 |
+No Azure resources were actually deployed. This is a planning estimate.
 
-## Cold start
+## 2. Monthly compute cost
 
-The cloud-size container took 5.669 seconds to become API-ready.
-The first generation may take additional time to load the model.
+Reference Linux pay-as-you-go VM price:
+$0.096 per hour per node.
 
-## Cost formula
+Monthly cost per node:
 
-Cost per million tokens = hourly price / (tokens per second * 3600) * 1000000.
+$0.096 × 730 = $70.08
 
-The costs above are estimates printed by the benchmark using measured
-throughput before rounding. No Azure resources were deployed.
+Monthly cost for two nodes:
 
-## Reflection
+$70.08 × 2 = $140.16
 
-Limiting resources reduced throughput and increased waiting time,
-especially at concurrency four. Higher concurrent throughput reduced
-the estimated cost per million tokens, but increased latency.
+| Resource | Monthly cost |
+|---|---:|
+| Worker node 1 | $70.08 |
+| Worker node 2 | $70.08 |
+| AKS Free control plane | $0.00 |
+| **Estimated compute total** | **$140.16** |
 
-A hosted API can be cheaper for intermittent workloads when its
-per-token price is lower than the cost of maintaining a dedicated
-server. Scale-to-zero can avoid idle compute charges, but introduces
-cold-start delays.
+## 3. Additional costs not included
+
+The estimate excludes:
+
+- Managed OS and persistent disks.
+- Load Balancer and public IP charges.
+- Outbound network bandwidth.
+- Azure Monitor and Log Analytics ingestion.
+- Backups and snapshots.
+- Taxes and regional price variations.
+
+Actual monthly billing will be higher if these services are enabled.
+
+## 4. Cost optimization
+
+1. Use AKS Free tier for development and educational workloads.
+2. Right-size worker nodes according to actual CPU and memory usage.
+3. Use cluster autoscaler when appropriate to reduce unused node capacity.
+4. Stop or delete non-production clusters when they are not needed.
+5. Monitor resource usage and Azure spending regularly.
+
+Note: Kubernetes HPA scales application pods, while the cluster autoscaler adjusts the number of worker nodes. They are separate mechanisms.
+
+## 5. Cost conclusion
+
+The estimated monthly worker-node compute cost is $140.16
+for two Standard_D2s_v5 Linux nodes running continuously.
+
+This is a reference estimate, not an Azure invoice or a complete
+production deployment quote.
+
+## 6. References
+
+- Azure AKS pricing:
+  https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/
+
+- AKS pricing tiers:
+  https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
+
+- Azure pricing calculator:
+  https://azure.microsoft.com/en-us/pricing/calculator/
