@@ -12,4 +12,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/jode84/mlops-project-1
-    newTag: rollback-test-invalid
+    newTag: aff1a1c
